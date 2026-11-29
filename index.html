@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <title>Кнопка</title>
+  <style>
+    .my-super-btn {
+      --btn-hue: 158;
+      --btn-sat: 85%;
+      --btn-light: 42%;
+      --bezier: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+      cursor: pointer;
+      padding: 0.75em 1.15em;
+      border-radius: 0.6em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55em;
+
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      color: #ffffff;
+      border: 1px solid hsla(var(--btn-hue), var(--btn-sat), 70%, 0.45);
+      background: linear-gradient(
+        140deg,
+        hsl(var(--btn-hue), var(--btn-sat), calc(var(--btn-light) + 8%)),
+        hsl(var(--btn-hue), var(--btn-sat), calc(var(--btn-light) - 10%))
+      );
+      box-shadow:
+        inset 0 1px 2px hsla(0, 0%, 100%, 0.45),
+        0 4px 12px hsla(var(--btn-hue), var(--btn-sat), 20%, 0.45);
+      transition: transform 0.15s var(--bezier), box-shadow 0.15s var(--bezier), filter 0.15s var(--bezier);
+    }
+
+    .my-super-btn:hover {
+      transform: translateY(-2px) scale(1.06);
+      filter: brightness(1.08);
+      box-shadow:
+        inset 0 1px 3px hsla(0, 0%, 100%, 0.65),
+        0 8px 18px hsla(var(--btn-hue), var(--btn-sat), 15%, 0.55);
+    }
+
+    .my-super-btn:active {
+      transform: scale(0.98);
+      letter-spacing: 0.08em;
+      filter: brightness(0.95);
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <button class="my-super-btn" type="button">
+      <svg
+        viewBox="0 0 16 16"
+        class="bi bi-lightning-charge-fill"
+        fill="currentColor"
+        height="16"
+        width="16"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M11.251.068a.5.5 0 0 1 .227.58L9.677 6.5H13a.5.5 0 0 1 .364.843l-8 8.5a.5.5 0 0 1-.842-.49L6.323 9.5H3a.5.5 0 0 1-.364-.843l8-8.5a.5.5 0 0 1 .615-.09z"
+        ></path>
+      </svg>
+      <span>Мій проєкт</span>
+    </button>
+  </div>
+</body>
+</html>
